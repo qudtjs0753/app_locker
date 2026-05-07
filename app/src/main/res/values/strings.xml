@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">AppLocker</string>
+    <string name="tab_apps">앱 차단</string>
+    <string name="tab_sites">사이트 차단</string>
+    <string name="block_message">이 앱은 차단되었습니다</string>
+    <string name="go_home">홈으로 돌아가기</string>
+    <string name="site_hint">차단할 도메인 입력 (예: youtube.com)</string>
+    <string name="add">추가</string>
+</resources>
