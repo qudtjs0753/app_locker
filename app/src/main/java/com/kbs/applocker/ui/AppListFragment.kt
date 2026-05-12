@@ -2,6 +2,8 @@ package com.kbs.applocker.ui
 
 import android.content.pm.ApplicationInfo
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -52,6 +54,15 @@ class AppListFragment : Fragment() {
         binding.recyclerView.layoutManager = LinearLayoutManager(requireContext())
         binding.recyclerView.adapter = adapter
 
+        // 검색어 입력 시 목록 필터링
+        binding.etSearch.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+            override fun afterTextChanged(s: Editable?) {
+                adapter.filter(s?.toString() ?: "", pm)
+            }
+        })
+
         // DB 변경 시 차단 상태 실시간 반영
         lifecycleScope.launch {
             dao.getAll().collectLatest { blockedList ->
@@ -72,6 +83,8 @@ class AppAdapter(
     private val onToggle: (ApplicationInfo, Boolean) -> Unit
 ) : RecyclerView.Adapter<AppAdapter.ViewHolder>() {
 
+    private var filteredApps: List<ApplicationInfo> = apps
+
     inner class ViewHolder(val binding: ItemAppBinding) : RecyclerView.ViewHolder(binding.root)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -80,7 +93,7 @@ class AppAdapter(
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        val app = apps[position]
+        val app = filteredApps[position]
         val pm = holder.itemView.context.packageManager
 
         holder.binding.ivAppIcon.setImageDrawable(pm.getApplicationIcon(app))
@@ -94,7 +107,19 @@ class AppAdapter(
         }
     }
 
-    override fun getItemCount() = apps.size
+    override fun getItemCount() = filteredApps.size
+
+    fun filter(query: String, pm: android.content.pm.PackageManager) {
+        filteredApps = if (query.isBlank()) {
+            apps
+        } else {
+            val lower = query.lowercase()
+            apps.filter { app ->
+                pm.getApplicationLabel(app).toString().lowercase().contains(lower)
+            }
+        }
+        notifyDataSetChanged()
+    }
 
     fun updateBlockedSet(newSet: Set<String>) {
         blockedSet = newSet
