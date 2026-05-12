@@ -3,6 +3,7 @@ package com.kbs.applocker.service
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
+import android.app.usage.UsageEvents
 import android.app.usage.UsageStatsManager
 import android.content.Context
 import android.content.Intent
@@ -12,6 +13,7 @@ import androidx.lifecycle.lifecycleScope
 import com.kbs.applocker.data.AppDatabase
 import com.kbs.applocker.ui.BlockActivity
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
 class AppMonitorService : LifecycleService() {
@@ -28,15 +30,11 @@ class AppMonitorService : LifecycleService() {
         startForeground(1, createNotification())
 
 
-        //
-        // 5초마다 DB에서 차단 목록 갱신
+        // DB 변경 시 즉시 차단 목록 갱신
         val db = AppDatabase.getInstance(this@AppMonitorService)
         lifecycleScope.launch {
-            while(true) {
-                blockedPackages = db.blockedAppDao().getAllEnabled()
-                    .map { it.packageName }
-                    .toSet()
-                delay(5000)
+            db.blockedAppDao().getAll().collectLatest { list ->
+                blockedPackages = list.filter { it.isEnabled }.map { it.packageName }.toSet()
             }
         }
 
@@ -52,9 +50,14 @@ class AppMonitorService : LifecycleService() {
                 ) {
                     lastBlockedPkg = topPkg
                     lastBlockTime = now
-                    // BlockActivity 실행
+                    val label: String? = try {
+                        packageManager.getApplicationLabel(
+                            packageManager.getApplicationInfo(topPkg, 0)
+                        ).toString()
+                    } catch (_: Exception) { null }
                     startActivity(Intent(this@AppMonitorService, BlockActivity::class.java).apply {
                         flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                        putExtra(BlockActivity.EXTRA_APP_NAME, label)
                     })
 
                 }
@@ -71,8 +74,18 @@ class AppMonitorService : LifecycleService() {
     private fun currentForegroundApp(): String? {
         val usm = getSystemService(Context.USAGE_STATS_SERVICE) as UsageStatsManager
         val now = System.currentTimeMillis()
-        val stats = usm.queryUsageStats(UsageStatsManager.INTERVAL_DAILY, now - 2000, now)
-        return stats?.maxByOrNull { it.lastTimeUsed }?.packageName
+        val events = usm.queryEvents(now - 10_000, now)
+        var foreground: String? = null
+        val event = UsageEvents.Event()
+        while (events.hasNextEvent()) {
+            events.getNextEvent(event)
+            when (event.eventType) {
+                UsageEvents.Event.ACTIVITY_RESUMED -> foreground = event.packageName
+                UsageEvents.Event.ACTIVITY_PAUSED ->
+                    if (event.packageName == foreground) foreground = null
+            }
+        }
+        return foreground
     }
 
     private fun createNotification(): Notification {

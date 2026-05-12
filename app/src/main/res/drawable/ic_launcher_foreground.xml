@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 시계 외곽 원 (center 54,36 / radius 14) -->
+    <path
+        android:pathData="M40,36 A14,14 0 1,0 68,36 A14,14 0 1,0 40,36 Z"
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3" />
+
+    <!-- 분침 (12시 방향) -->
+    <path
+        android:pathData="M54,36 L54,24"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round" />
+
+    <!-- 시침 (10시 방향) -->
+    <path
+        android:pathData="M54,36 L45,31"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3"
+        android:strokeLineCap="round" />
+
+    <!-- 시계 중심 점 -->
+    <path
+        android:pathData="M51.5,36 A2.5,2.5 0 1,0 56.5,36 A2.5,2.5 0 1,0 51.5,36 Z"
+        android:fillColor="#FFFFFF" />
+
+    <!-- 자물쇠 걸쇠 (shackle) -->
+    <path
+        android:pathData="M47,66 L47,60 A7,7 0 0,0 61,60 L61,66"
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round" />
+
+    <!-- 자물쇠 몸통 -->
+    <path
+        android:pathData="M43,65 L65,65 L65,86 Q65,88 63,88 L45,88 Q43,88 43,86 Z"
+        android:fillColor="#FFFFFF" />
+
+    <!-- 열쇠 구멍 원 -->
+    <path
+        android:pathData="M51,73 A3,3 0 1,0 57,73 A3,3 0 1,0 51,73 Z"
+        android:fillColor="#1976D2" />
+
+    <!-- 열쇠 구멍 줄기 -->
+    <path
+        android:pathData="M54,76 L54,82"
+        android:strokeColor="#1976D2"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round" />
+
+</vector>

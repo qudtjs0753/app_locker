@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material Symbols Outlined — `home` -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M240,840 L240,440 L120,440 L480,120 L840,440 L720,440 L720,840 L560,840 L560,560 L400,560 L400,840 L240,840 ZM320,760 L320,480 L640,480 L640,760 L640,760 L640,520 L320,520 L320,760 ZM320,760 L320,520 L640,520 L640,760 L640,760 Z"/>
+</vector>

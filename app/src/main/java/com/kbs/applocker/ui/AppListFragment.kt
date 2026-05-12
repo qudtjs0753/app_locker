@@ -36,6 +36,7 @@ class AppListFragment : Fragment() {
         val pm = requireContext().packageManager
         val installedApps = pm.getInstalledApplications(0)
             .filter { pm.getLaunchIntentForPackage(it.packageName) != null }
+            .filter { it.packageName != requireContext().packageName }
             .sortedBy { pm.getApplicationLabel(it).toString() }
 
         val adapter = AppAdapter(installedApps, emptySet()) { app, isChecked ->

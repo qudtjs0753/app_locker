@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AppLocker splash icon — white lock on transparent. Sized for Android 12+ splash spec
+     (288x288 viewBox, content within ~192x192). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="288dp"
+    android:height="288dp"
+    android:viewportWidth="288"
+    android:viewportHeight="288">
+    <!-- shackle -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="14"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M108,140 V112 a36,36 0 0 1 72,0 V140"/>
+    <!-- body -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M92,134 h104 a12,12 0 0 1 12,12 v60 a12,12 0 0 1 -12,12 h-104 a12,12 0 0 1 -12,-12 v-60 a12,12 0 0 1 12,-12 z"/>
+    <!-- keyhole slot (negative space) -->
+    <path
+        android:fillColor="#1976D2"
+        android:pathData="M138,162 h12 a6,6 0 0 1 6,6 v20 a6,6 0 0 1 -6,6 h-12 a6,6 0 0 1 -6,-6 v-20 a6,6 0 0 1 6,-6 z"/>
+</vector>

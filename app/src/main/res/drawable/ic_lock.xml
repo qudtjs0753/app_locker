@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material Symbols Outlined — `lock` -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M240,880 Q207,880 183.5,856.5 Q160,833 160,800 L160,360 Q160,327 183.5,303.5 Q207,280 240,280 L280,280 L280,200 Q280,117 338.5,58.5 Q397,0 480,0 Q563,0 621.5,58.5 Q680,117 680,200 L680,280 L720,280 Q753,280 776.5,303.5 Q800,327 800,360 L800,800 Q800,833 776.5,856.5 Q753,880 720,880 L240,880 ZM240,800 L720,800 L720,360 L240,360 L240,800 ZM480,680 Q513,680 536.5,656.5 Q560,633 560,600 Q560,567 536.5,543.5 Q513,520 480,520 Q447,520 423.5,543.5 Q400,567 400,600 Q400,633 423.5,656.5 Q447,680 480,680 ZM360,280 L600,280 L600,200 Q600,150 565,115 Q530,80 480,80 Q430,80 395,115 Q360,150 360,200 L360,280 Z"/>
+</vector>

@@ -1,12 +1,90 @@
-<resources>
-    <style name="Theme.AppLocker" parent="Theme.AppCompat.Light.DarkActionBar">
-        <item name="colorPrimary">@color/colorPrimary</item>
-        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
-        <item name="colorAccent">@color/colorAccent</item>
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Theme.AppLocker" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <!-- Color system -->
+        <item name="colorPrimary">@color/brand_primary</item>
+        <item name="colorPrimaryVariant">@color/brand_primary_dark</item>
+        <item name="colorOnPrimary">@color/fg_on_primary</item>
+        <item name="colorSecondary">@color/brand_primary</item>
+        <item name="colorSecondaryVariant">@color/brand_primary_dark</item>
+        <item name="colorOnSecondary">@color/fg_on_primary</item>
+        <item name="colorError">@color/brand_accent</item>
+        <item name="colorOnError">@color/fg_on_primary</item>
+        <item name="android:colorBackground">@color/surface</item>
+        <item name="colorOnBackground">@color/fg_primary</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/fg_primary</item>
+
+        <!-- System bars -->
+        <item name="android:statusBarColor">@color/brand_primary_dark</item>
+        <item name="android:navigationBarColor">@color/surface</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
+
+        <!-- Type -->
+        <item name="android:fontFamily">@font/pretendard</item>
+        <item name="fontFamily">@font/pretendard</item>
+
+        <!-- Shape -->
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.AppLocker.Small</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.AppLocker.Medium</item>
+
+        <!-- Component overrides -->
+        <item name="materialButtonStyle">@style/Widget.AppLocker.Button</item>
+        <item name="textInputStyle">@style/Widget.AppLocker.TextField</item>
+        <item name="switchStyle">@style/Widget.AppLocker.Switch</item>
     </style>
 
-    <style name="Theme.AppLocker.Block" parent="Theme.AppCompat.Light.NoActionBar">
-        <item name="android:windowIsTranslucent">false</item>
-        <item name="android:windowBackground">@color/colorPrimary</item>
+    <!-- 차단 화면: 풀블리드 블루 -->
+    <style name="Theme.AppLocker.Block" parent="Theme.AppLocker">
+        <item name="android:windowBackground">@color/brand_primary</item>
+        <item name="android:statusBarColor">@color/brand_primary</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <!-- 스플래시 (Android 12+ SplashScreen API + compat) -->
+    <style name="Theme.AppLocker.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/brand_primary</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_lock</item>
+        <item name="windowSplashScreenAnimationDuration">600</item>
+        <item name="postSplashScreenTheme">@style/Theme.AppLocker</item>
+    </style>
+
+    <!-- Shapes -->
+    <style name="ShapeAppearance.AppLocker.Small" parent="ShapeAppearance.MaterialComponents.SmallComponent">
+        <item name="cornerSize">4dp</item>
+    </style>
+    <style name="ShapeAppearance.AppLocker.Medium" parent="ShapeAppearance.MaterialComponents.MediumComponent">
+        <item name="cornerSize">8dp</item>
+    </style>
+
+    <!-- Buttons -->
+    <style name="Widget.AppLocker.Button" parent="Widget.MaterialComponents.Button">
+        <item name="cornerRadius">4dp</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0.02</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">@font/pretendard_medium</item>
+    </style>
+    <style name="Widget.AppLocker.Button.OnPrimary" parent="Widget.AppLocker.Button">
+        <item name="backgroundTint">@color/surface</item>
+        <item name="android:textColor">@color/brand_primary</item>
+    </style>
+
+    <!-- Text fields -->
+    <style name="Widget.AppLocker.TextField" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">4dp</item>
+        <item name="boxCornerRadiusTopEnd">4dp</item>
+        <item name="boxCornerRadiusBottomStart">4dp</item>
+        <item name="boxCornerRadiusBottomEnd">4dp</item>
+        <item name="boxStrokeColor">@color/brand_primary</item>
+        <item name="hintTextColor">@color/fg_secondary</item>
+    </style>
+
+    <!-- Switch -->
+    <style name="Widget.AppLocker.Switch" parent="Widget.MaterialComponents.CompoundButton.Switch">
+        <item name="thumbTint">@color/switch_thumb</item>
+        <item name="trackTint">@color/switch_track</item>
     </style>
 </resources>

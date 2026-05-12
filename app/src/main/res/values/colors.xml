@@ -1,7 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="colorPrimary">#1976D2</color>
-    <color name="colorPrimaryDark">#0D47A1</color>
-    <color name="colorAccent">#FF5252</color>
+    <!-- Brand -->
+    <color name="brand_primary">#1976D2</color>
+    <color name="brand_primary_dark">#0D47A1</color>
+    <color name="brand_primary_light">#BBDEFB</color>
+    <color name="brand_accent">#FF5252</color>
+
+    <!-- Surfaces -->
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_variant">#F5F5F5</color>
+
+    <!-- Foreground -->
+    <color name="fg_primary">#212121</color>
+    <color name="fg_secondary">#757575</color>
+    <color name="fg_tertiary">#9E9E9E</color>
+    <color name="fg_on_primary">#FFFFFF</color>
+
+    <!-- Lines -->
+    <color name="divider">#E0E0E0</color>
+    <color name="outline">#BDBDBD</color>
+
+    <!-- Legacy aliases (기존 코드 호환용) -->
+    <color name="colorPrimary">@color/brand_primary</color>
+    <color name="colorPrimaryDark">@color/brand_primary_dark</color>
+    <color name="colorAccent">@color/brand_accent</color>
     <color name="white">#FFFFFF</color>
     <color name="black">#000000</color>
 </resources>

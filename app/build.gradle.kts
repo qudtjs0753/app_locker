@@ -51,6 +51,9 @@ dependencies {
     implementation("androidx.fragment:fragment-ktx:1.8.4")
     implementation("com.google.android.material:material:1.12.0")
 
+    // Splash Screen API (Android 12+ + compat for older versions)
+    implementation("androidx.core:core-splashscreen:1.0.1")
+
     // Lifecycle
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
     implementation("androidx.lifecycle:lifecycle-service:2.8.7")

@@ -1,34 +1,21 @@
 package com.kbs.applocker.ui
 
 import android.app.AppOpsManager
-import com.kbs.applocker.R
 import android.content.Context
 import android.content.Intent
-import android.net.VpnService
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import androidx.viewpager2.adapter.FragmentStateAdapter
-import com.google.android.material.tabs.TabLayoutMediator
+import com.kbs.applocker.R
 import com.kbs.applocker.databinding.ActivityMainBinding
 import com.kbs.applocker.service.AppMonitorService
-import com.kbs.applocker.service.DnsVpnService
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
-
-    // VPN 권한 요청 결과 처리
-    private val vpnPermissionLauncher = registerForActivityResult(
-        ActivityResultContracts.StartActivityForResult()
-    ) { result ->
-        if (result.resultCode == RESULT_OK) {
-            startService(Intent(this, DnsVpnService::class.java))
-        }
-    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -49,12 +36,8 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        TabLayoutMediator(binding.tabLayout, binding.viewPager) { tab, position ->
-            tab.text = when (position) {
-                0 -> getString(R.string.tab_apps)
-                else -> getString(R.string.tab_sites)
-            }
-        }.attach()
+        binding.segmented.setTabs(listOf(getString(R.string.tab_apps), getString(R.string.tab_sites)))
+        binding.segmented.attachTo(binding.viewPager)
     }
 
     private fun checkPermissions() {
@@ -67,19 +50,6 @@ class MainActivity : AppCompatActivity() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 0)
         }
-    }
-
-    fun startVpn() {
-        val intent = VpnService.prepare(this)
-        if (intent != null) {
-            vpnPermissionLauncher.launch(intent) // 사용자 동의 필요
-        } else {
-            startService(Intent(this, DnsVpnService::class.java)) // 이미 허용됨
-        }
-    }
-
-    fun stopVpn() {
-        stopService(Intent(this, DnsVpnService::class.java))
     }
 
     private fun hasUsageStatsPermission(): Boolean {
