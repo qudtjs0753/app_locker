@@ -12,14 +12,27 @@ android {
         applicationId = "com.kbs.applocker"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
+        // CI(GitHub Actions)에서는 빌드 번호를 versionCode로 사용 → 항상 증가하므로 업데이트 설치가 됨
+        versionCode = System.getenv("VERSION_CODE")?.toIntOrNull() ?: 1
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    // 서명 키 설정: 환경변수가 있을 때만 사용 (GitHub Actions가 Secret에서 넣어줌)
+    val keystorePath = System.getenv("KEYSTORE_PATH")
+    val releaseSigning = if (keystorePath != null) {
+        signingConfigs.create("release") {
+            storeFile = file(keystorePath)
+            storePassword = System.getenv("KEYSTORE_PASSWORD")
+            keyAlias = System.getenv("KEY_ALIAS")
+            keyPassword = System.getenv("KEY_PASSWORD")
+        }
+    } else null
+
     buildTypes {
         release {
+            signingConfig = releaseSigning
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
